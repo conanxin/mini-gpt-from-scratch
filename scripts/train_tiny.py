@@ -9,4 +9,3 @@ from mini_gpt.train import train_tiny
 
 if __name__ == "__main__":
     train_tiny(steps=50)
-

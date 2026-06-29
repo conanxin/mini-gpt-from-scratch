@@ -36,3 +36,13 @@ The causal mask hides future positions so token `t` can only attend to tokens `<
 - flattened logits for cross entropy: `[batch * time, vocab_size]`
 - flattened targets: `[batch * time]`
 
+## Generation
+
+- prompt ids: `[batch, prompt_time]`
+- context ids: `[batch, min(current_time, block_size)]`
+- model logits: `[batch, context_time, vocab_size]`
+- next-token logits: `[batch, vocab_size]`
+- sampled next token: `[batch, 1]`
+- updated ids after concat: `[batch, current_time + 1]`
+
+During generation, the model only uses the most recent `block_size` tokens as context. This keeps the sequence length inside the learned positional embedding range.

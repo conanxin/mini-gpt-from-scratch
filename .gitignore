@@ -5,8 +5,9 @@ __pycache__/
 .venv/
 dist/
 build/
+checkpoints/
+runs/
 *.egg-info/
 *.pt
 *.pth
 *.log
-
